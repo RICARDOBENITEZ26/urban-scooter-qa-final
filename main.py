@@ -1,6 +1,7 @@
 import pytest
+import re
 from selenium import webdriver
-from selenium.webdriver.support.wait import WebDriverWait
+from selenium.webdriver.support.ui import WebDriverWait
 
 from pages.home_page import HomePage
 from pages.customer_page import CustomerPage
@@ -13,15 +14,33 @@ class TestUrbanScooter:
     @classmethod
     def setup_class(cls):
         cls.driver = webdriver.Chrome()
-        cls.driver.implicitly_wait(10)
         cls.wait = WebDriverWait(cls.driver, 10)
-        cls.driver.maximize_window()
-
+        cls.driver.set_window_size(1280, 720)
         cls.driver.get(data.URBAN_SCOOTER_URL)
-        
-    #######    
-    # Crea los tests necesarios aquí
-    #######
+
+    def test_create_order(self):
+        HomePage(self.driver).open_order_form()
+        CustomerPage(self.driver).fill_customer(
+            data.FIRST_NAME,
+            data.LAST_NAME,
+            data.ADDRESS,
+            data.STATION_NAME,
+            data.PHONE,
+        )
+        rental = RentalPage(self.driver)
+        rental.fill_rental(
+            data.DELIVERY_DATE,
+            data.DELIVERY_OPTION,
+            data.COLOR,
+            data.COMMENT,
+        )
+        rental.confirm_order()
+
+        result = rental.confirmation_text()
+        assert "¿Deseas hacer un pedido?" not in result and re.search(r"\b\d{5,}\b", result), (
+            "No se mostró la confirmación con número de pedido. "
+            f"Contenido del modal: {result!r}"
+        )
 
     @classmethod
     def teardown_class(cls):

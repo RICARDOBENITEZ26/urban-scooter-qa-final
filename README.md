@@ -55,3 +55,17 @@ pytest main.py
 ## Entrega
 
 Haz `commit` y `push` de tus cambios a tu repositorio de GitHub y envía el enlace en la plataforma.
+
+## Resultado observado
+
+El 29.12.2026 se ejecutó `pytest main.py` con Chrome 159.0.8154.113 y el
+servidor del proyecto. La prueba completó los formularios del cliente y del
+alquiler, pulsó «Pedir» y confirmó con «Sí». Después de esperar 10 segundos,
+el modal seguía mostrando «¿Deseas hacer un pedido?» y no apareció el número
+del pedido. Por eso la aserción falla. El comportamiento coincide con
+`BUG-W2-03` de la Tarea 1. Se conserva la aserción sobre el resultado esperado
+para que la prueba detecte el error de la aplicación.
+
+La URL del servidor en `data.py` corresponde a esta sesión de TripleTen. Si
+expira, inicia otro servidor y actualiza `URBAN_SCOOTER_URL` antes de repetir
+la prueba.
